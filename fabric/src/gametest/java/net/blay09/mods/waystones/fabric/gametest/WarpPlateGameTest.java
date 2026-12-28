@@ -64,6 +64,7 @@ public class WarpPlateGameTest {
 
     @GameTest(maxTicks = 100)
     public void lateSourceCollisionPreservesArrivalCooldown(GameTestHelper helper) {
+        // A late collision with the source plate can clear the arrival cooldown and send the entity back.
         final var sourcePos = new BlockPos(2, 1, 2);
         final var sourcePlate = WaystonesTestHelper.setWarpPlate(helper, sourcePos);
         final var targetPos = new BlockPos(6, 1, 2);
@@ -75,7 +76,6 @@ public class WarpPlateGameTest {
 
         helper.runAtTickTime(35, () -> {
             helper.assertEntityInstancePresent(item, targetPos, 1);
-            // Simulate a collision reported for the path the entity took before arriving.
             item.applyEffectsFromBlocks(Vec3.atCenterOf(helper.absolutePos(sourcePos)), item.position());
         });
         helper.runAtTickTime(75, () -> {
