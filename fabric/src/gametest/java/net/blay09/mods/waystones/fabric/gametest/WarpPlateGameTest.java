@@ -64,7 +64,10 @@ public class WarpPlateGameTest {
 
     @GameTest(maxTicks = 100)
     public void lateSourceCollisionPreservesArrivalCooldown(GameTestHelper helper) {
-        // Players have reported being sent straight back in multiplayer. This can happen if Minecraft registers contact with the source plate after arrival.
+        // Sometimes the server will process collisions with the source plate _after_
+        // the teleportation has already happened. We shouldn't let that clear our
+        // warp cooldown, which would cause the entity to get immediately teleported again
+        // by the destination plate.
         final var sourcePos = new BlockPos(2, 1, 2);
         final var sourcePlate = WaystonesTestHelper.setWarpPlate(helper, sourcePos);
         final var targetPos = new BlockPos(6, 1, 2);
@@ -76,6 +79,7 @@ public class WarpPlateGameTest {
 
         helper.runAtTickTime(35, () -> {
             helper.assertEntityInstancePresent(item, targetPos, 1);
+            // Simulate an out-of-order collision with the source plate, after it's already been teleported.
             item.applyEffectsFromBlocks(Vec3.atCenterOf(helper.absolutePos(sourcePos)), item.position());
         });
         helper.runAtTickTime(75, () -> {
