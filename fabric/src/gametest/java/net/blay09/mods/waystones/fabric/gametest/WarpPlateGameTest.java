@@ -64,7 +64,7 @@ public class WarpPlateGameTest {
 
     @GameTest(maxTicks = 100)
     public void lateSourceCollisionPreservesArrivalCooldown(GameTestHelper helper) {
-        // A late collision with the source plate can clear the arrival cooldown and send the entity back.
+        // Players have reported being sent straight back in multiplayer. This can happen if Minecraft registers contact with the source plate after arrival.
         final var sourcePos = new BlockPos(2, 1, 2);
         final var sourcePlate = WaystonesTestHelper.setWarpPlate(helper, sourcePos);
         final var targetPos = new BlockPos(6, 1, 2);
