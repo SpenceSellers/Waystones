@@ -125,7 +125,6 @@ public class WarpPlateBlockEntity extends WaystoneBlockEntityBase {
         final var previousStatus = blockState.getValue(WarpPlateBlock.STATUS);
         if (previousStatus == WarpPlateBlock.WarpPlateStatus.IDLE) {
             if (hasPotentialWarpTarget()) {
-                // Collisions can include plates crossed in transit. Track only entities still on the plate in serverTick.
                 final var targetWaystone = getTargetWaystone().orElse(InvalidWaystone.INSTANCE);
                 final var canAfford = WaystonesAPI.createUncheckedDefaultTeleportContext(entity, targetWaystone, it -> it.setFromWaystone(getWaystone()))
                         .mapLeft(WaystoneTeleportContext::getRequirements)
